@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import "./App.css";
+import BookForm from './components/BookForm';
+import BookList from './components/BookList';
 
 const App = () => {
   const [books, setBooks] = useState([
@@ -6,8 +9,11 @@ const App = () => {
     { title: 'Шерлок Холмс', author: 'Артур Конан Дойл', genre: 'Детектив', rating: 4, review: 'Класика детективного жанру, приємно перечитати.' }
   ]);
 
+  console.log(books);
+  
+
   const addBook = (newBook) => {
-    setBooks(prevValue => [...prevValue, newBook ]);
+    setBooks(prevValue => [...prevValue, newBook]);
   };
 
   const deleteBook = (indexToRemove) => {
@@ -15,7 +21,17 @@ const App = () => {
   };
 
   return (
-    <div>App</div>
+    <div className='min-h-screen bg-gray-50 py-10 px-4 antialiased'>
+      <div className='max-w-xl mx-auto'>
+        <header className='text-center mb-8'>
+          <h1 className='text-3xl font-extrabold text-gray-900 tracking-tight'>Бібліотека</h1>
+        </header>
+        <main>
+          <BookForm onAddBook={addBook} />
+          <BookList books={books} onDeleteBook={deleteBook} />
+        </main>
+      </div>
+    </div>
   );
 };
 
